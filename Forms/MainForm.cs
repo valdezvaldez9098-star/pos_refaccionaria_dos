@@ -68,6 +68,12 @@ namespace POS_Refaccionaria.Forms
             reportesForm.ShowDialog();
         }
 
+        private void BtnProveedores_Click(object sender, EventArgs e)
+        {
+            var proveedoresForm = new ProveedoresForm();
+            proveedoresForm.ShowDialog();
+        }
+
         private void SalirToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();

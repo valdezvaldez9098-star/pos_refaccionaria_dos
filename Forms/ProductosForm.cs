@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using POS_Refaccionaria.Services;
+using POS_Refaccionaria.Models;
 
 namespace POS_Refaccionaria.Forms
 {
@@ -15,7 +16,7 @@ namespace POS_Refaccionaria.Forms
             CargarProductos();
         }
 
-        private async void CargarProductos(string busqueda = null)
+        private async void CargarProductos(string? busqueda = null)
         {
             try
             {
@@ -37,29 +38,57 @@ namespace POS_Refaccionaria.Forms
             }
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e)
+        private void BtnBuscar_Click(object sender, EventArgs e)
         {
             CargarProductos(txtBusqueda.Text);
         }
 
-        private void btnNuevo_Click(object sender, EventArgs e)
+        private void BtnNuevo_Click(object sender, EventArgs e)
         {
-            // Aquí iría la lógica para abrir un formulario de nuevo producto
-            MessageBox.Show("Funcionalidad de nuevo producto en desarrollo", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var productoDetalleForm = new ProductoDetalleForm();
+            if (productoDetalleForm.ShowDialog() == DialogResult.OK)
+            {
+                CargarProductos();
+            }
         }
 
-        private void btnCerrar_Click(object sender, EventArgs e)
+        private void BtnEditar_Click(object sender, EventArgs e)
+        {
+            if (dgvProductos.CurrentRow != null)
+            {
+                var producto = dgvProductos.CurrentRow.DataBoundItem as Producto;
+                if (producto != null)
+                {
+                    var productoDetalleForm = new ProductoDetalleForm(producto);
+                    if (productoDetalleForm.ShowDialog() == DialogResult.OK)
+                    {
+                        CargarProductos();
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Seleccione un producto para editar", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void BtnCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void txtBusqueda_KeyPress(object sender, KeyPressEventArgs e)
+        private void TxtBusqueda_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == (char)Keys.Enter)
             {
                 CargarProductos(txtBusqueda.Text);
                 e.Handled = true;
             }
+        }
+
+        private void DgvProductos_SelectionChanged(object sender, EventArgs e)
+        {
+            btnEditar.Enabled = dgvProductos.CurrentRow != null;
         }
     }
 }

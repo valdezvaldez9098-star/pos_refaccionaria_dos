@@ -54,10 +54,10 @@ namespace POS_Refaccionaria.Models
         public int IdProductos { get; set; }
 
         [JsonPropertyName("nombre")]
-        public string Nombre { get; set; }
+        public string? Nombre { get; set; }
 
         [JsonPropertyName("codigo_barras")]
-        public string CodigoBarras { get; set; }
+        public string? CodigoBarras { get; set; }
 
         [JsonPropertyName("precio_venta")]
         public decimal PrecioVenta { get; set; }
@@ -75,16 +75,46 @@ namespace POS_Refaccionaria.Models
         public int StockMaximo { get; set; }
 
         [JsonPropertyName("descripcion")]
-        public string Descripcion { get; set; }
+        public string? Descripcion { get; set; }
 
         [JsonPropertyName("marca_nombre")]
-        public string MarcaNombre { get; set; }
+        public string? MarcaNombre { get; set; }
 
         [JsonPropertyName("categoria_nombre")]
-        public string CategoriaNombre { get; set; }
+        public string? CategoriaNombre { get; set; }
 
         [JsonPropertyName("unidad_medida")]
-        public string UnidadMedida { get; set; }
+        public string? UnidadMedida { get; set; }
+
+        [JsonPropertyName("proveedor_nombre")]
+        public string? ProveedorNombre { get; set; }
+
+        [JsonPropertyName("proveedor_id")]
+        public int? ProveedorId { get; set; }
+
+        // Propiedades adicionales para crear/editar
+        [JsonIgnore]
+        public int FkProveedor { get; set; }
+
+        [JsonIgnore]
+        public int FkMarca { get; set; }
+
+        [JsonIgnore]
+        public int FkCategoria { get; set; }
+
+        [JsonIgnore]
+        public int FkUnidadMedida { get; set; }
+
+        // Constructor para inicializar propiedades
+        public Producto()
+        {
+            Nombre = string.Empty;
+            CodigoBarras = string.Empty;
+            Descripcion = string.Empty;
+            MarcaNombre = string.Empty;
+            CategoriaNombre = string.Empty;
+            UnidadMedida = string.Empty;
+        }
     }
 
     public class Cliente

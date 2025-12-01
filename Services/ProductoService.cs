@@ -13,7 +13,7 @@ namespace POS_Refaccionaria.Services
             _apiService = new ApiService();
         }
 
-        public async Task<ApiResponse<List<Producto>>> ObtenerProductosAsync(string busqueda = null, int? categoriaId = null, int? marcaId = null)
+        public async Task<ApiResponse<List<Producto>>> ObtenerProductosAsync(string? busqueda = null, int? categoriaId = null, int? marcaId = null)
         {
             var endpoint = "/productos";
             var parameters = new List<string>();
@@ -38,7 +38,62 @@ namespace POS_Refaccionaria.Services
 
         public async Task<ApiResponse<dynamic>> CrearProductoAsync(Producto producto)
         {
-            return await _apiService.PostAsync<dynamic>("/productos", producto);
+            var data = new
+            {
+                nombre = producto.Nombre,
+                codigo_barras = producto.CodigoBarras,
+                precio_compra = producto.PrecioCompra,
+                precio_venta = producto.PrecioVenta,
+                stock_minimo = producto.StockMinimo,
+                stock_maximo = producto.StockMaximo,
+                stock_actual = producto.StockActual,
+                descripcion = producto.Descripcion,
+                fk_marcas = producto.FkMarca,
+                fk_categorias = producto.FkCategoria,
+                fk_unidades_medida = producto.FkUnidadMedida
+            };
+
+            return await _apiService.PostAsync<dynamic>("/productos", data);
+        }
+
+        public async Task<ApiResponse<dynamic>> ActualizarProductoAsync(int productoId, Producto producto)
+        {
+            var data = new
+            {
+                nombre = producto.Nombre,
+                codigo_barras = producto.CodigoBarras,
+                precio_compra = producto.PrecioCompra,
+                precio_venta = producto.PrecioVenta,
+                stock_minimo = producto.StockMinimo,
+                stock_maximo = producto.StockMaximo,
+                stock_actual = producto.StockActual,
+                descripcion = producto.Descripcion,
+                fk_marcas = producto.FkMarca,
+                fk_categorias = producto.FkCategoria,
+                fk_unidades_medida = producto.FkUnidadMedida
+            };
+
+            return await _apiService.PutAsync<dynamic>($"/productos/{productoId}", data);
+        }
+
+        public async Task<ApiResponse<List<dynamic>>> ObtenerMarcasAsync()
+        {
+            return await _apiService.GetAsync<List<dynamic>>("/productos/marcas");
+        }
+
+        public async Task<ApiResponse<List<dynamic>>> ObtenerCategoriasAsync()
+        {
+            return await _apiService.GetAsync<List<dynamic>>("/productos/categorias");
+        }
+
+        public async Task<ApiResponse<List<dynamic>>> ObtenerUnidadesMedidaAsync()
+        {
+            return await _apiService.GetAsync<List<dynamic>>("/productos/unidades-medida");
+        }
+
+        public async Task<ApiResponse<List<dynamic>>> ObtenerProveedoresAsync()
+        {
+            return await _apiService.GetAsync<List<dynamic>>("/productos/proveedores");
         }
     }
 }
